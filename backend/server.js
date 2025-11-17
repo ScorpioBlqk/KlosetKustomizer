@@ -2,10 +2,19 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-app.use(cors());
+
+// Enable CORS properly
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type"]
+}));
+
+
+// Body parser
 app.use(express.json());
 
-// Fake login - accepts ANY email/password for now
+// Login route
 app.post("/api/login", (req, res) => {
   const { email, password } = req.body;
 
@@ -19,6 +28,6 @@ app.post("/api/login", (req, res) => {
   });
 });
 
-app.listen(5000, () => {
-  console.log("Backend running on http://localhost:5000");
+app.listen(5001, () => {
+  console.log("Backend running on http://localhost:5001");
 });
